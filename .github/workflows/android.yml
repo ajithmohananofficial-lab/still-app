@@ -1,3 +1,4 @@
+
 name: Build STILL Android APK
 
 on:
@@ -12,7 +13,9 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Unzip STILL source
         run: |
@@ -38,3 +41,4 @@ jobs:
         with:
           name: STILL-Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+          
